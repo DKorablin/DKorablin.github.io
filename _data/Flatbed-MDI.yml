@@ -1,3 +1,12 @@
+- tag: "v1.2.44"
+  date: "2026-11-24"
+  files:
+    - name: "Flatbed.MDI_v1.2.44_net48.zip"
+      url: "/Flatbed-MDI/v1.2.44/Flatbed.MDI_v1.2.44_net48.zip"
+      size: 753418
+    - name: "Flatbed.MDI_v1.2.44_net8.0-windows.zip"
+      url: "/Flatbed-MDI/v1.2.44/Flatbed.MDI_v1.2.44_net8.0-windows.zip"
+      size: 1031470
 - tag: "v1.2.43"
   date: "2026-11-05"
   files:
