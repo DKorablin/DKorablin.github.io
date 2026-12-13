@@ -1,3 +1,9 @@
+- tag: "v1.0.5"
+  date: "2026-12-13"
+  files:
+    - name: "FakeGpsMaui-main-.apk"
+      url: "/FakeGpsMaui/v1.0.5/FakeGpsMaui-main-.apk"
+      size: 29744948
 - tag: "v1.0.3"
   date: "2026-12-13"
   files:

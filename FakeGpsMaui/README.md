@@ -118,47 +118,6 @@ The **Speed** setting decides which roads are used:
 
 ## Architecture Overview
 
-### Project Structure
-
-```
-FakeGpsMaui/
-├── MainPage.xaml / .cs          # Main UI: map, toolbar, settings sheet, coordinate dialog
-├── MauiProgram.cs               # DI container setup
-├── Platforms/
-│   └── Android/
-│       ├── AndroidManifest.xml
-│       ├── Services/
-│       │   ├── AndroidLocationMocker.cs          # ILocationMocker for Android; sends intents to the service
-│       │   ├── MockLocationForegroundService.cs  # Core foreground service (location injection)
-│       │   ├── MockLocationForegroundService.Route.cs    # Route playback & Haversine interpolation
-│       │   ├── MockLocationForegroundService.Overlay.cs  # Floating WebView overlay window
-│       │   ├── MockLocationForegroundService.Notification.cs  # Persistent notification
-│       │   ├── MockLocationForegroundService.AppState.cs      # Reads/writes saved state
-│       │   └── MockLocationForegroundService.LocationProvider.cs  # Android LocationManager provider
-│       └── BootCompletedReceiver.cs   # Handles ACTION_BOOT_COMPLETED & ACTION_MY_PACKAGE_REPLACED
-└── Services/
-    ├── AppSettingsService.cs     # All settings: loading, validation, auto-save
-    ├── IAppStateStore.cs         # Persistence abstraction
-    ├── JsonAppStateStore.cs      # JSON-file implementation of IAppStateStore
-    ├── ILocationMocker.cs        # Platform-agnostic mock-location interface
-    ├── NoOpLocationMocker.cs     # No-op implementation (non-Android builds)
-    ├── EmulationRunState.cs      # Enum: Stopped / Starting / Running / Stopping / Failed
-    ├── GlobalExceptionHandler.cs
-    ├── Routing/
-    │   ├── IRoadRoutingService.cs          # Road routing abstraction
-    │   ├── OsrmRoadRoutingService.cs       # OSRM client
-    │   ├── RouteSimplifier.cs              # Reduces road geometry to a manageable number of points
-    │   └── TravelMode.cs                   # Foot / bike / car / direct, derived from speed
-    └── Maps/
-        ├── IMapProviderAdapter.cs          # Map provider abstraction
-        ├── MapProviderKind.cs              # Enum (Osm, …)
-        ├── MapProviderRegistry.cs          # Resolves adapter by kind
-        ├── OpenStreetMapProviderAdapter.cs # Leaflet/OSM implementation
-        └── MapViewportState.cs             # Zoom + centre coordinates
-
-FakeGpsMaui.Tests/                # Unit tests for the platform-neutral services (dotnet test)
-```
-
 ### Key Components
 
 #### `MockLocationForegroundService`
