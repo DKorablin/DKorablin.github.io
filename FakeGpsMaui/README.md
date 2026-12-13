@@ -9,6 +9,7 @@ It injects a fake GPS position into the Android location stack via a persistent 
 |---|---|
 | **Single-point emulation** | Lock the device GPS to any fixed coordinate. |
 | **Route emulation** | Define a sequence of waypoints; the service smoothly interpolates movement between them at a configurable speed. |
+| **Follow roads** | Tap a start and a finish; the path between them is drawn along real roads, for walking, cycling or driving depending on the route speed. |
 | **Looping routes** | Optionally repeat the route from the beginning when the end is reached. |
 | **Interactive OSM map** | Full OpenStreetMap / Leaflet.js map embedded in the app (bundled offline — no CDN dependency at runtime). Tap the map to set a location or add route waypoints. |
 | **Draggable overlay window** | A floating mini-map overlay that stays on top of other apps while emulation is running, so you can reposition the fake location without leaving your target app. |
@@ -57,6 +58,32 @@ It injects a fake GPS position into the Android location stack via a persistent 
    The service interpolates GPS positions between waypoints at the configured speed using the Haversine formula.
 5. Tap the **eraser button** (purple, top-right) to clear all route points.
 
+#### Follow Roads
+
+Instead of placing every turn by hand, let the app find the path:
+
+1. In route mode, tap the **blue road button** (top-right of the map) to turn Follow roads on. It is dimmed while off.
+2. Tap the start point, then tap the finish point. The path between them is drawn along roads.
+3. Keep tapping to add more stops. Tap the last stop again to remove it together with its path.  
+   A finish entered through **Add Coordinates** is joined by road as well.
+
+The **Speed** setting decides which roads are used:
+
+| Speed (km/h) | Path |
+|---|---|
+| up to 7 | Walking |
+| over 7, up to 30 | Cycling |
+| over 30, up to 200 | Driving |
+| over 200 | Straight line (air travel), no routing request |
+
+- Changing the speed affects points added afterwards. To re-route an existing path, clear it and add the points again.
+- Without a connection, or when there is no road within 500 m of a point, the app offers a straight line instead.
+- **Loop route** returns from the last point to the first in a straight line. To return by road, tap the start marker as the last point.
+- A route holds at most 1,500 points. Very long roads are simplified slightly to fit.
+
+**Privacy:** while Follow roads is on, the route points you add are sent to the routing server. By default that is the public
+[FOSSGIS OSRM server](https://routing.openstreetmap.de/about.html), which is free to use but comes without an availability guarantee. You can set a different OSRM server in Settings.
+
 ---
 
 ## Settings Reference
@@ -85,6 +112,7 @@ It injects a fake GPS position into the Android location stack via a persistent 
 | **Point dwell time (s)** | 5 | How long the fake GPS lingers at each waypoint before moving to the next (used in dwell-mode playback). |
 | **Speed (km/h)** | 5.0 | Movement speed used to compute interpolated GPS positions between waypoints. |
 | **Loop route** | Off | Restart the route from the first waypoint when the last one is reached. |
+| **Routing server** | FOSSGIS | OSRM route endpoint (https) used by Follow roads. `{profile}` is replaced with `foot`, `bike` or `car`. Clear the field to restore the default. |
 
 ---
 
@@ -116,12 +144,19 @@ FakeGpsMaui/
     ├── NoOpLocationMocker.cs     # No-op implementation (non-Android builds)
     ├── EmulationRunState.cs      # Enum: Stopped / Starting / Running / Stopping / Failed
     ├── GlobalExceptionHandler.cs
+    ├── Routing/
+    │   ├── IRoadRoutingService.cs          # Road routing abstraction
+    │   ├── OsrmRoadRoutingService.cs       # OSRM client
+    │   ├── RouteSimplifier.cs              # Reduces road geometry to a manageable number of points
+    │   └── TravelMode.cs                   # Foot / bike / car / direct, derived from speed
     └── Maps/
         ├── IMapProviderAdapter.cs          # Map provider abstraction
         ├── MapProviderKind.cs              # Enum (Osm, …)
         ├── MapProviderRegistry.cs          # Resolves adapter by kind
         ├── OpenStreetMapProviderAdapter.cs # Leaflet/OSM implementation
         └── MapViewportState.cs             # Zoom + centre coordinates
+
+FakeGpsMaui.Tests/                # Unit tests for the platform-neutral services (dotnet test)
 ```
 
 ### Key Components
@@ -160,25 +195,4 @@ Loads `osm_map.html` from app assets and **inlines** the bundled `leaflet.css` a
 | `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_LOCATION` | Keeps the service alive in the background. |
 | `SYSTEM_ALERT_WINDOW` | Allows the floating overlay window to draw over other apps. |
 | `RECEIVE_BOOT_COMPLETED` | Enables the boot auto-start feature. |
-| `INTERNET` + `ACCESS_NETWORK_STATE` | Used by the WebView to load map tiles. |
-
----
-
-## Building
-
-```bash
-# Debug build (APK)
-dotnet build -f net10.0-android -c Debug
-
-# Release build (AAB)
-dotnet publish -f net10.0-android -c Release
-```
-
-Requires the **.NET 10 Android workload**:
-
-```bash
-dotnet workload install android
-```
-
-The release AAB is signed with the keystore configured in `FakeGpsMaui.csproj`.  
-The signed APK / AAB output lands in `bin/Release/net10.0-android/`.
+| `INTERNET` + `ACCESS_NETWORK_STATE` | Used by the WebView to load map tiles, by Follow roads to request paths, and to check for updates. |
