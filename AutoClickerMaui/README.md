@@ -55,7 +55,7 @@ AutoClickerMaui needs the following to function:
 
 | Permission | Why it's needed |
 |---|---|
-| **Accessibility Service** | Lets the app take screenshots (for image matching and the AI agent) and dispatch simulated taps and gestures. Must be enabled manually — the app shows a banner with a shortcut to Android's Accessibility settings if it isn't. |
+| **Accessibility Service** | Lets the app take screenshots (for image matching and the AI agent), dispatch simulated taps and gestures, and detect which app is currently on screen. Must be enabled manually — the app shows a banner with a shortcut to Android's Accessibility settings if it isn't. |
 | **Display over other apps** (`SYSTEM_ALERT_WINDOW`) | Draws the recording/playback overlay (markers, Actions button, Ask AI button) on top of other apps. |
 | **Foreground service / notifications** | Keeps the overlay and click engine running reliably while another app is in the foreground; shows a persistent notification while active (required on Android 13+). |
 | **Camera** | Used only by the optional Connection Scan feature to photograph and auto-fill AI provider credentials; not required for tap/image automation. |
