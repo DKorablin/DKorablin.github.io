@@ -1,3 +1,9 @@
+- tag: "v1.1.12"
+  date: "2026-12-20"
+  files:
+    - name: "AutoClickerMaui-main-.apk"
+      url: "/AutoClickerMaui/v1.1.12/AutoClickerMaui-main-.apk"
+      size: 56951636
 - tag: "v1.1.12-fix-foregroundCapture.0"
   date: "2026-12-20"
   files:
