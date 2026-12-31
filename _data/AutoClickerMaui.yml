@@ -1,3 +1,9 @@
+- tag: "v1.1.15"
+  date: "2026-12-31"
+  files:
+    - name: "AutoClickerMaui-main-.apk"
+      url: "/AutoClickerMaui/v1.1.15/AutoClickerMaui-main-.apk"
+      size: 36839194
 - tag: "v1.1.14"
   date: "2026-12-31"
   files:
