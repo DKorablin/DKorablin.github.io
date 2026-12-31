@@ -41,7 +41,7 @@ It can also hand control of the screen to an AI agent, which watches a screensho
 
 AutoClickerMaui can call out to an AI model to help you build or drive a sequence, instead of (or alongside) recording one by hand.
 
-1. Open **AI Agent settings** and choose your provider (OpenAI, Grok, Gemini, Azure OpenAI, a self-hosted/local endpoint, or GitHub Copilot CLI), then supply its endpoint URL and API key. If you have a screenshot or photo of those credentials, the **Scan** button can read them for you: it takes a photo, recognizes text on-device, and auto-fills the endpoint/key fields for you to review before saving — nothing is uploaded anywhere for this step.
+1. Open **AI Agent settings** and choose your provider (OpenAI, Grok, Gemini, Azure OpenAI, or a self-hosted/local endpoint), then supply its endpoint URL, API key and model id. If you have a screenshot or photo of those credentials, the **Scan** button can read them for you: it takes a photo, recognizes text on-device, and auto-fills the endpoint/key fields for you to review before saving — nothing is uploaded anywhere for this step.
 2. Pick an **agent click mode**:
    - **Show Location** — the agent may only view screenshots and drop markers for you to confirm; it never taps on its own.
    - **Auto Click** — the agent may also tap on your behalf.
