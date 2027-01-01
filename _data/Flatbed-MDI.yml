@@ -1,21 +1,21 @@
-- tag: "v1.2.44"
-  date: "2026-11-24"
+- tag: v1.2.44
+  date: '2026-11-24'
   files:
-    - name: "Flatbed.MDI_v1.2.44_net48.zip"
-      url: "/Flatbed-MDI/v1.2.44/Flatbed.MDI_v1.2.44_net48.zip"
-      size: 753418
-    - name: "Flatbed.MDI_v1.2.44_net8.0-windows.zip"
-      url: "/Flatbed-MDI/v1.2.44/Flatbed.MDI_v1.2.44_net8.0-windows.zip"
-      size: 1031470
-- tag: "v1.2.43"
-  date: "2026-11-05"
+  - name: Flatbed.MDI_v1.2.44_net48.zip
+    url: /Flatbed-MDI/v1.2.44/Flatbed.MDI_v1.2.44_net48.zip
+    size: 753418
+  - name: Flatbed.MDI_v1.2.44_net8.0-windows.zip
+    url: /Flatbed-MDI/v1.2.44/Flatbed.MDI_v1.2.44_net8.0-windows.zip
+    size: 1031470
+- tag: v1.2.43
+  date: '2026-11-05'
   files:
-    - name: "Flatbed.MDI_v1.2.43_net48.zip"
-      url: "/Flatbed-MDI/v1.2.43/Flatbed.MDI_v1.2.43_net48.zip"
-      size: 752867
-    - name: "Flatbed.MDI_v1.2.43_net8.0-windows.zip"
-      url: "/Flatbed-MDI/v1.2.43/Flatbed.MDI_v1.2.43_net8.0-windows.zip"
-      size: 1030903
+  - name: Flatbed.MDI_v1.2.43_net48.zip
+    url: /Flatbed-MDI/v1.2.43/Flatbed.MDI_v1.2.43_net48.zip
+    size: 752867
+  - name: Flatbed.MDI_v1.2.43_net8.0-windows.zip
+    url: /Flatbed-MDI/v1.2.43/Flatbed.MDI_v1.2.43_net8.0-windows.zip
+    size: 1030903
 - tag: v1.2.42
   date: '2026-05-15'
   files:
@@ -43,21 +43,3 @@
   - name: Flatbed.MDI_v1.2.40_net8.0-windows.zip
     url: /Flatbed-MDI/v1.2.40/Flatbed.MDI_v1.2.40_net8.0-windows.zip
     size: 996949
-- tag: v1.2.39
-  date: '2026-05-03'
-  files:
-  - name: Flatbed.MDI_v1.2.39_net48.zip
-    url: /Flatbed-MDI/v1.2.39/Flatbed.MDI_v1.2.39_net48.zip
-    size: 718793
-  - name: Flatbed.MDI_v1.2.39_net8.0-windows.zip
-    url: /Flatbed-MDI/v1.2.39/Flatbed.MDI_v1.2.39_net8.0-windows.zip
-    size: 997192
-- tag: v1.2.38
-  date: '2026-05-03'
-  files:
-  - name: Flatbed.MDI_v1.2.38_net48.zip
-    url: /Flatbed-MDI/v1.2.38/Flatbed.MDI_v1.2.38_net48.zip
-    size: 718921
-  - name: Flatbed.MDI_v1.2.38_net8.0-windows.zip
-    url: /Flatbed-MDI/v1.2.38/Flatbed.MDI_v1.2.38_net8.0-windows.zip
-    size: 997315
